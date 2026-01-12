@@ -15,19 +15,20 @@ void printHelp(){
     std::cout<<" --client     Start as client"<<std::endl;
     std::cout<<std::endl;
 }
-void runLocalCalc(){
-    Logger logger;
-    MathOperations mathOps;
-    logger.log("Starting local calculation...");
-     double sum =mathOps.calculateSum();
-     double product=mathOps.calculateProduct();
 
-     std::cout << "=== Local Calculation Results ===" << std::endl;
+void runLocalCalculations(){
+    //Logger logger;
+    // MathOperations mathOps;
+    //logger.log("Starting local calculation...");
+    double sum = getSum();
+    double product = getProduct();
+
+    std::cout << "=== Local Calculation Results ===" << std::endl;
     std::cout << "Sum result: " << sum << std::endl;
     std::cout << "Product result: " << product << std::endl;
     
-    logger.log("Local calculations completed. Sum: " + std::to_string(sum) + 
-               ", Product: " + std::to_string(product));
+    //logger.log("Local calculations completed. Sum: " + std::to_string(sum) + 
+    //           ", Product: " + std::to_string(product));
 }
 
 int main(int argc, char* argv[]) {

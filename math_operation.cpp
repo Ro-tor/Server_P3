@@ -1,72 +1,27 @@
 #include <cmath>
 #include <iostream>
 
-MathOperations::MathOperations() {
-    sumResults.reserve(5);
-    productResults.reserve(4);
-}
-
-double MathOperations::calculateSumTerm(int i) {
-    double numerator = i * i;
-    double denominator = i * i + 3 * i + 5;
-    return numerator / denominator;
-}
-
-double MathOperations::calculateProductTerm(int j) {
-    double numerator = p(5, j);
-    double denominator = p(3, j) + p(2, j + 2);
-    return numerator / denominator;
-}
-
-double MathOperations::calculateSum() {
-    sumResults.clear();
-    double total = 0.0;
-    
-    for (int i = sumStart; i <= sumEnd; ++i) {
-        double term = calculateSumTerm(i);
-        sumResults.push_back(term);
-        total += term;
-    }
-    return total;
-}
-
-double MathOperations::calculateProduct() {
-    productResults.clear();
-    double total = 1.0;
-    
-    for (int j = productStart; j <= productEnd; ++j) {
-        double term = calculateProductTerm(j);
-        productResults.push_back(term);
-        total *= term;
+double getSum ()
+{
+    double sum=0;
+    for (int i=1;i<=5;i++)
+    {
+        sum+=(i*i)/(i*i+3*i+5.0);
     }
     
-    return total;
+    return sum;
 }
 
-const std::vector<double>& MathOperations::getSumResults() const {
-    return sumResults;
-}
-
-const std::vector<double>& MathOperations::getProductResults() const {
-    return productResults;
-}
-
-void MathOperations::setSumRange(int start, int end) {
-    sumStart = start;
-    sumEnd = end;
-    sumResults.reserve(end - start + 1);
-}
-
-void MathOperations::setProductRange(int start, int end) {
-    productStart = start;
-    productEnd = end;
-    productResults.reserve(end - start + 1);
-}
-
-double MathOperations::power(double base, int exponent) {
-    double result = 1.0;
-    for (int i = 0; i < exponent; ++i) {
-        result *= base;
+double getProduct()
+{
+    double product=1;
+    for (int j=1;j<=4;j++)
+    {
+        product*= pow(5,j) / (pow(3,j) + pow(2,j+2));
     }
-    return result;
+
+    return product;
 }
+    // std::cout<<"Sum= "<<sum<<std::endl;
+    // std::cout<<"Product= "<<product<<std::endl;
+    // return 0;
